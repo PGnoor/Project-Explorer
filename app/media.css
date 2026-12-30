@@ -1,0 +1,239 @@
+#mediaDialog {
+  --viewer-panel: #30150e;
+  --viewer-stage: #1c100e;
+  display: none;
+  width: min(94vw, 1240px);
+  height: min(88dvh, 960px);
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  overflow: hidden;
+  color: #fff3e8;
+}
+#mediaDialog[open] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+:fullscreen #mediaDialog {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+}
+[data-theme="dark"] #mediaDialog {
+  --viewer-panel: #211f23;
+  --viewer-stage: #161519;
+}
+.media-header,
+.media-footer,
+.media-buttons,
+.media-tools,
+#mediaPdfControls,
+#mediaImageControls,
+#mediaZoomControls {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.media-header,
+.media-footer {
+  justify-content: space-between;
+  padding: 10px 16px;
+  background: var(--viewer-panel);
+}
+.media-header {
+  border-bottom: 1px solid var(--line);
+}
+.media-heading {
+  min-width: 0;
+}
+#mediaTitle {
+  margin: 0 0 3px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#mediaMeta {
+  display: block;
+  font-size: 13px;
+  color: #d3a68a;
+}
+#mediaDialog button {
+  float: none;
+  min-height: 34px;
+  min-width: 34px;
+  padding-inline: 8px;
+}
+#mediaDialog svg {
+  color: var(--orange);
+  width: 18px;
+}
+#mediaStage {
+  min-height: 0;
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  overflow: auto;
+  padding: 16px;
+  background: var(--viewer-stage);
+}
+#mediaStage:focus-visible {
+  outline: 1px solid var(--orange);
+  outline-offset: -1px;
+}
+.photo-layout,
+#mediaStage canvas,
+#mediaStage video,
+#mediaStage audio,
+.media-empty {
+  flex: none;
+  margin: auto;
+}
+.photo-layout {
+  position: relative;
+}
+.photo-layout img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 3px;
+}
+#mediaStage canvas {
+  background: #fff;
+  box-shadow: 0 6px 22px #0005;
+}
+#mediaStage video {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 8px;
+  background: #080707;
+}
+#mediaStage audio {
+  width: min(500px, 100%);
+}
+.media-empty {
+  display: grid;
+  justify-items: center;
+  max-width: min(100%, 440px);
+  text-align: center;
+  line-height: 1.8;
+  color: #f0cbb3;
+}
+#mediaDialog .media-empty svg {
+  width: 42px;
+  height: 42px;
+  opacity: 0.8;
+}
+.media-text,
+.media-markdown {
+  box-sizing: border-box;
+  width: min(100%, 78ch);
+  flex: none;
+  align-self: flex-start;
+  margin: 0 auto;
+  padding: 18px 22px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--viewer-panel);
+  overflow-wrap: anywhere;
+}
+.media-text,
+.media-markdown pre {
+  font:
+    14px/1.85 Consolas,
+    Vazir,
+    monospace;
+  white-space: pre-wrap;
+  unicode-bidi: plaintext;
+}
+.media-markdown {
+  line-height: 1.85;
+}
+#mediaDialog .media-markdown :is(h1, h2, h3, h4, h5, h6, p) {
+  margin: 0 0 12px;
+}
+.media-markdown code,
+.media-markdown pre {
+  background: var(--viewer-stage);
+  padding: 3px 6px;
+  border-radius: 5px;
+}
+.media-footer {
+  flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+  min-height: 55px;
+}
+.media-file-actions {
+  flex-wrap: wrap;
+  margin-inline-start: auto;
+}
+.media-tools {
+  flex-wrap: wrap;
+}
+#mediaPdfControls,
+#mediaImageControls {
+  direction: ltr;
+}
+#mediaZoomControls {
+  direction: ltr;
+}
+#mediaPdfControls,
+#mediaImageControls,
+#mediaZoomControls {
+  font-size: 13px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  gap: 3px;
+}
+#pdfPage {
+  width: 48px;
+  padding: 4px 2px;
+  text-align: center;
+  font: inherit;
+  color: inherit;
+  background: var(--viewer-stage);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  appearance: textfield;
+}
+#pdfPage::-webkit-inner-spin-button {
+  appearance: none;
+}
+#pdfTotal,
+#pictureCount,
+#mediaZoom {
+  color: #e8ba98;
+  min-width: 28px;
+  text-align: center;
+}
+#mediaZoom {
+  min-width: 36px;
+}
+#mediaStatus {
+  flex-basis: 100%;
+  margin: 0;
+  color: #ffcd9d;
+  font-size: 13px;
+}
+#mediaStatus:empty {
+  display: none;
+}
+@media (max-width: 620px) {
+  #mediaDialog {
+    width: 98vw;
+    height: 94dvh;
+  }
+  .media-header,
+  .media-footer {
+    padding: 8px;
+  }
+  #mediaStage {
+    padding: 8px;
+  }
+  .media-text,
+  .media-markdown {
+    padding: 12px;
+  }
+}

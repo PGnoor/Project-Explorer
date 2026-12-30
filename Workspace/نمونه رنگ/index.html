@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>رنگ‌های یک روز</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <header><span>مطالعهٔ رنگ</span><span id="number"></span></header>
+      <figure aria-label="منظرهٔ کوهستان با رنگ‌های انتخابی">
+        <svg viewBox="0 0 640 258" role="img" aria-label="خورشید بر فراز کوه‌ها" preserveAspectRatio="xMidYMid slice">
+          <rect width="640" height="258" fill="var(--sky)" />
+          <circle cx="206" cy="111" r="68" fill="var(--sun)" />
+          <path fill="var(--ridge)" d="M0 155 94 87 228 179 395 50 640 187V258H0Z" />
+          <path fill="var(--hill)" d="M0 101 265 208 388 152 465 176 640 87V258H0Z" />
+          <path fill="var(--earth)" d="M0 214 126 165 320 230 538 171 640 203V258H0Z" />
+        </svg>
+      </figure>
+      <div class="row">
+        <h1 aria-live="polite"></h1>
+        <button type="button">رنگ‌های بعدی <span aria-hidden="true">←</span></button>
+      </div>
+      <ol aria-label="کد رنگ‌ها" dir="ltr"></ol>
+    </main>
+    <script src="colors.js"></script>
+  </body>
+</html>

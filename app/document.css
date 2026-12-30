@@ -1,0 +1,88 @@
+#documentPageControls {
+  display: flex;
+  align-items: center;
+  direction: ltr;
+  gap: 3px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+#documentPageMenu {
+  font: inherit;
+  color: inherit;
+  background: #1c100e;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  max-width: 185px;
+}
+.document-content {
+  margin: 0 auto;
+  width: min(100%, 980px);
+  align-self: flex-start;
+  min-width: 0;
+  padding: 1rem;
+  background: var(--viewer-panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+.document-content p {
+  white-space: pre-wrap;
+  margin-block: 0.6em;
+}
+.document-content pre {
+  padding: 12px;
+  white-space: pre-wrap;
+  unicode-bidi: plaintext;
+  border: 1px solid var(--line);
+  background: var(--viewer-stage);
+  border-radius: 6px;
+  overflow: auto;
+}
+.document-content img {
+  display: block;
+  max-width: 100%;
+  margin: 10px auto;
+}
+.document-content small {
+  color: #e8ba98;
+}
+.document-content .media-markdown {
+  margin: 8px 0;
+}
+.document-table-scroll {
+  overflow: auto;
+  max-height: 65vh;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.document-table-scroll table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+.document-table-scroll td,
+.document-table-scroll th {
+  min-width: 68px;
+  max-width: 340px;
+  padding: 6px 12px;
+  text-align: start;
+  border-block-end: 1px solid var(--line);
+  border-inline-end: 1px solid var(--line);
+  white-space: pre-wrap;
+}
+.document-table-scroll thead th {
+  position: sticky;
+  inset-block-start: 0;
+  background: var(--viewer-panel);
+  color: #ffcd9d;
+}
+.document-table-scroll tbody tr:nth-child(even) {
+  background: #fff1;
+}
+@media (max-width: 620px) {
+  .document-content {
+    padding: 8px;
+  }
+}

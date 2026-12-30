@@ -1,0 +1,142 @@
+#collectionButton {
+  min-height: 34px;
+  padding-inline: 10px;
+  border: 1px solid var(--line);
+  background: #1b090529;
+  font-size: 14px;
+}
+#collectionButton::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+  margin: 0 3px 4px;
+}
+#collectionButton:hover:enabled {
+  background: #ffffff18;
+}
+#groupCaption,
+.location {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: clamp(72px, 10vw, 165px);
+}
+#collections,
+#languages {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  position-area: bottom center;
+  position-try-fallbacks: flip-inline, flip-block;
+  width: min(255px, 88vw);
+  max-height: 55vh;
+  overflow: auto;
+  padding: 7px;
+  background: #38180ff5;
+  color: #fff4e3;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 12px 35px #22090070;
+}
+#collections > div,
+#groupChoices label {
+  display: flex;
+  align-items: center;
+}
+#collections button,
+#languages button,
+.options button:not([data-dismiss]) {
+  width: 100%;
+  justify-content: start;
+  float: none;
+  text-align: start;
+  min-width: 0;
+  gap: 12px;
+}
+#collections button bdi,
+#groupChoices bdi {
+  overflow-wrap: anywhere;
+}
+#collections > div button:last-child {
+  width: 36px;
+  flex-shrink: 0;
+  justify-content: center;
+  padding: 5px;
+}
+[data-icon="more"] svg,
+#collections > div button:last-child svg {
+  stroke-width: 3.6;
+}
+#collections > button:last-child {
+  border-top: 1px solid var(--line);
+  border-radius: 0 0 8px 8px;
+  margin-top: 5px;
+  color: var(--orange);
+}
+#collections [aria-pressed="true"],
+#collectionButton[aria-pressed="true"],
+#languages [aria-pressed="true"],
+.options svg {
+  color: var(--orange);
+}
+.swatch {
+  display: block;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  flex: none;
+  background: var(--orange);
+  filter: hue-rotate(var(--hue, 0deg));
+}
+#groupChoices label {
+  padding: 10px 6px;
+  cursor: var(--click-cursor);
+  gap: 12px;
+  border-radius: 10px;
+}
+#groupChoices input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--orange);
+}
+#groupChoices label:hover {
+  background: #ffffff12;
+}
+#groupChoices {
+  max-height: 45vh;
+  overflow: auto;
+}
+#membership #groupSave {
+  margin-top: 14px;
+  justify-content: center;
+}
+#groupEdit #groupRemove,
+#groupEdit #groupRemove svg {
+  color: #ffafa2;
+}
+#items .location {
+  width: auto;
+  max-width: 100%;
+  font-size: 12px;
+  color: #ffd9bc;
+  margin-top: -5px;
+}
+#items.list .location {
+  max-width: 35%;
+  margin-top: 0;
+}
+@media (max-width: 950px) {
+  #groupCaption,
+  #collectionButton::after {
+    display: none;
+  }
+  #collectionButton {
+    border: none;
+    background: none;
+    padding: 5px;
+    justify-content: center;
+  }
+}

@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="referrer" content="no-referrer" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'self'; img-src 'self' data: blob:; media-src 'self' data:; style-src 'self' 'unsafe-inline' data:; script-src 'self' 'wasm-unsafe-eval'; form-action 'none'"
+  />
+  <title>Project Explorer</title>
+  <link rel="icon" href="folder.svg" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="visitor.css" />
+  <script src="i18n.js" defer></script>
+  <script src="core/files.js" defer></script>
+  <script src="catalog.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="ui/dialogs.js" defer></script>
+  <script src="visitor.js" defer></script>
+  <script src="collections.js" defer></script>
+  <link rel="stylesheet" href="collections.css" />
+  <script src="settings.js" defer></script>
+  <link rel="stylesheet" href="settings.css" />
+  <script src="preview.js" defer></script>
+  <script src="code.js" defer></script>
+  <link rel="stylesheet" href="code.css" />
+  <script src="media.js" defer></script>
+  <link rel="stylesheet" href="media.css" />
+  <script src="document.js" defer></script>
+  <script src="startup.js" defer></script>
+  <link rel="stylesheet" href="document.css" />
+  <body>
+    <button id="skipFiles">رفتن به فهرست فایل‌ها</button>
+    <header>
+      <div class="brand">
+        <img src="folder.svg" alt="" width="42" /><strong dir="ltr">Project Explorer</strong>
+      </div>
+      <label id="search"
+        ><span data-icon="search"></span
+        ><input
+          type="search"
+          aria-label="جست‌وجو"
+          placeholder="جست‌وجو در پوشهٔ جاری"
+          autocomplete="off"
+        /><kbd>Ctrl K</kbd></label
+      >
+      <div class="mode">
+        <button id="downloadFolder" data-icon="download" title="دانلود پوشه (ZIP)" hidden>
+          <span>دانلود پوشه (ZIP)</span>
+        </button>
+        <button data-icon="settings" title="تنظیمات"></button>
+        <button data-icon="globe" title="زبان" popovertarget="languages"></button>
+        <button data-icon="full" title="تمام‌صفحه"></button>
+      </div>
+    </header>
+    <div popover id="languages">
+      <button value="fa" lang="fa" dir="rtl">فارسی</button>
+      <button value="en" lang="en" dir="ltr">English</button>
+    </div>
+    <main>
+      <nav>
+        <button
+          data-icon="panel"
+          title="نوار کناری"
+          aria-expanded="false"
+          aria-controls="side"
+        ></button>
+        <i></i>
+        <div class="history">
+          <button data-icon="left" title="عقب"></button>
+          <button data-icon="right" title="جلو"></button>
+        </div>
+        <div id="crumbs" aria-label="مسیر"></div>
+        <div class="tools">
+          <button
+            id="collectionButton"
+            popovertarget="collections"
+            data-icon="layers"
+            title="دسته‌بندی‌ها"
+          >
+            <bdi id="groupCaption"></bdi>
+          </button>
+          <div id="collections" popover></div>
+          <button data-icon="reload" title="تازه‌سازی"></button>
+          <button data-icon="sort" title="مرتب‌سازی" popovertarget="sorting">
+            <span>مرتب‌سازی</span>
+          </button>
+          <div popover id="sorting">
+            <button value="name">نام</button><button value="date">آخرین تغییر</button
+            ><button value="size">اندازه</button>
+          </div>
+          <div class="switch">
+            <button data-icon="grid" title="نمای شبکه‌ای" aria-pressed="true"></button
+            ><button data-icon="list" title="نمای لیستی" aria-pressed="false"></button>
+          </div>
+        </div>
+      </nav>
+      <div id="pathStatus" hidden>
+        <div role="status" aria-atomic="true">
+          <span id="pathMessage"></span>
+          <bdi id="pathTarget"></bdi>
+        </div>
+        <button id="retryPath">تلاش دوباره</button>
+        <button id="dismissPath" aria-label="بستن پیام"><span data-icon="close"></span></button>
+      </div>
+      <section>
+        <aside id="side" hidden>
+          <div class="side-scroll">
+            <button data-icon="home">خانه</button>
+            <h3>
+              پوشه‌ها<button
+                data-icon="sort"
+                title="ترتیب پوشه‌ها"
+                popovertarget="sidebarOrder"
+              ></button>
+            </h3>
+            <div id="sidebarOrder" popover>
+              <button value="name">نام، صعودی</button>
+              <button value="reverse">نام، نزولی</button>
+              <button value="recent">جدیدترین تغییر</button>
+            </div>
+            <div id="sideFolders"></div>
+          </div>
+          <div
+            id="sideHandle"
+            role="separator"
+            tabindex="0"
+            aria-orientation="vertical"
+            aria-controls="side"
+            aria-label="عرض نوار کناری"
+            aria-valuenow="225"
+            aria-valuemin="180"
+            aria-valuemax="360"
+            title="برای تغییر عرض بکشید و برای بازنشانی دوبار کلیک کنید"
+          ></div>
+        </aside>
+        <div class="workspace">
+          <div id="content" tabindex="0">
+            <div id="items"></div>
+            <button id="moreFiles" type="button" aria-controls="items" hidden>
+              نمایش موارد بیشتر
+            </button>
+            <p role="status" id="notice"></p>
+          </div>
+        </div>
+      </section>
+      <div class="status">
+        <div class="summary"><span data-icon="folder"></span><output></output></div>
+        <label id="zoom"
+          ><span data-icon="grid"></span
+          ><input aria-label="اندازهٔ آیکون" type="range" min="0" max="4" value="2" /><span
+            data-icon="grid"
+          ></span
+        ></label>
+      </div>
+    </main>
+    <footer dir="ltr">Amir Hossein Taherian</footer>
+    <dialog aria-labelledby="detailsTitle">
+      <button data-icon="close" title="بستن"></button>
+      <h2 id="detailsTitle">مشخصات فایل</h2>
+      <bdi></bdi>
+      <p></p>
+    </dialog>
+    <div id="context" popover aria-label="عملیات"></div>
+    <dialog id="prompt" aria-labelledby="promptTitle">
+      <form>
+        <h2 id="promptTitle"></h2>
+        <p></p>
+        <input id="value" aria-label="مقدار" required maxlength="100" autocomplete="off" />
+        <div class="choices"></div>
+        <div class="buttons">
+          <button class="primary-action" type="submit" disabled></button
+          ><button type="button">انصراف</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="membership" aria-labelledby="membershipTitle" class="options">
+      <button data-dismiss data-icon="close" title="بستن"></button>
+      <h2 id="membershipTitle">افزودن به دسته‌بندی</h2>
+      <div id="groupChoices"></div>
+      <button id="groupCreate" data-icon="plus">دسته‌بندی جدید</button>
+      <button id="groupSave" class="primary-action">ذخیره</button>
+    </dialog>
+    <dialog id="groupEdit" aria-labelledby="editingName" class="options">
+      <button data-dismiss data-icon="close" title="بستن"></button>
+      <h2 id="editingName" dir="auto"></h2>
+      <button id="groupRename" data-icon="rename">تغییر نام</button>
+      <button id="groupColor" data-icon="color">رنگ دسته‌بندی</button>
+      <button id="groupRemove" data-icon="remove">حذف دسته‌بندی</button>
+    </dialog>
+    <dialog class="options" id="settings" aria-labelledby="settingTitle">
+      <button data-dismiss data-icon="close" title="بستن"></button>
+      <h2 id="settingTitle">تنظیمات</h2>
+      <h3 id="appearanceTitle">ظاهر</h3>
+      <div id="themes" role="group" aria-labelledby="appearanceTitle">
+        <button value="light" data-icon="sun">روشن</button>
+        <button value="dark" data-icon="moon">تیره</button>
+        <button value="system" data-icon="screen">سیستم</button>
+      </div>
+    </dialog>
+    <dialog id="codeDialog" aria-labelledby="codeTitle" data-view="source">
+      <div class="code-header">
+        <div class="code-heading">
+          <h2 id="codeTitle">نمایش و آزمایش کد</h2>
+          <bdi id="codePath"></bdi>
+        </div>
+        <div class="code-window-actions">
+          <button id="codeDownload" data-icon="download" title="دانلود"></button>
+          <button id="codeFullscreen" data-icon="full" title="تمام‌صفحه"></button>
+          <button id="closeCode" data-icon="close" title="بستن"></button>
+        </div>
+      </div>
+      <div class="code-toolbar">
+        <div class="code-views" aria-label="نمای کد و پیش‌نمایش" role="group">
+          <button data-code-mode="preview" data-preview-only>پیش‌نمایش</button>
+          <button data-code-mode="source">کد</button>
+          <button data-code-mode="split" data-preview-only>هم‌زمان</button>
+        </div>
+        <div class="code-preview-actions">
+          <button id="runPreview" class="primary-action" title="اجرای پیش‌نمایش">اجرا</button>
+          <button id="resetDrafts">بازنشانی ویرایش‌ها</button>
+          <button id="newPreviewTab" data-icon="newTab" title="باز کردن در تب جدید"></button>
+        </div>
+      </div>
+      <div class="code-workbench">
+        <div class="source-pane">
+          <div class="source-sidebar" id="sourceFiles">
+            <h3>فایل‌های پوشه</h3>
+            <ul id="sourceTree"></ul>
+          </div>
+          <div class="source-main">
+            <div id="sourceTabs" aria-label="فایل‌های باز"></div>
+            <div id="codeTools">
+              <button
+                id="filePicker"
+                popovertarget="sourceFiles"
+                data-icon="folder"
+                title="فایل‌های پوشه"
+                hidden
+              ></button>
+              <input
+                id="sourceSearch"
+                type="search"
+                aria-label="جست‌وجو در کد"
+                placeholder="جست‌وجو در کد"
+              />
+              <button id="findSource" data-icon="search" title="یافتن مورد بعدی"></button>
+              <button id="copySource" data-icon="copy" title="کپی کد"></button>
+              <label class="code-font">
+                <input
+                  id="codeFont"
+                  type="range"
+                  min="11"
+                  max="22"
+                  value="14"
+                  aria-label="اندازهٔ نوشتهٔ کد"
+                />
+              </label>
+            </div>
+            <div class="source-text" dir="ltr">
+              <pre id="sourceLines" aria-hidden="true"></pre>
+              <div class="source-input">
+                <pre id="sourceTokens" aria-hidden="true"></pre>
+                <textarea
+                  id="sourceEditor"
+                  wrap="off"
+                  spellcheck="false"
+                  autocapitalize="off"
+                  autocomplete="off"
+                  aria-label="کد فایل"
+                  readonly
+                ></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="preview-divider">
+          <input
+            id="previewSplit"
+            type="range"
+            min="28"
+            max="72"
+            value="50"
+            aria-label="عرض نمای کد"
+          />
+        </div>
+        <div class="preview-pane">
+          <div id="previewSizes">
+            <label for="previewSize">اندازهٔ پیش‌نمایش</label>
+            <select id="previewSize">
+              <option value="desktop">دسکتاپ</option>
+              <option value="tablet">تبلت</option>
+              <option value="mobile">موبایل</option>
+            </select>
+          </div>
+          <div id="previewStage" data-size="desktop">
+            <iframe
+              id="previewFrame"
+              sandbox="allow-scripts"
+              referrerpolicy="no-referrer"
+              title="پیش‌نمایش"
+              hidden
+            ></iframe>
+          </div>
+          <details id="missingAssets" hidden>
+            <summary></summary>
+            <ul dir="ltr"></ul>
+          </details>
+        </div>
+      </div>
+      <div class="code-footer">
+        <bdi id="sourceLanguage"></bdi>
+        <span id="sourceDirty" hidden></span>
+        <span id="codeStatus" role="status"></span>
+        <span class="preview-note">آزمایش محلی · ویرایش‌ها موقت‌اند</span>
+      </div>
+    </dialog>
+    <dialog id="mediaDialog" aria-labelledby="mediaTitle">
+      <div class="media-header">
+        <div class="media-heading">
+          <h2 id="mediaTitle" dir="auto"></h2>
+          <bdi id="mediaMeta"></bdi>
+        </div>
+        <div class="media-buttons">
+          <button id="mediaFullscreen" data-icon="full" title="تمام‌صفحه"></button>
+          <button id="mediaClose" data-icon="close" title="بستن"></button>
+        </div>
+      </div>
+      <div id="mediaStage" tabindex="0" aria-label="پیش‌نمایش فایل"></div>
+      <div class="media-footer">
+        <div class="media-tools">
+          <div id="documentPageControls" role="group" aria-label="بخش‌های سند" hidden>
+            <button id="documentBack" data-icon="left" title="بخش قبل"></button>
+            <select id="documentPageMenu" dir="auto" aria-label="انتخاب بخش سند"></select>
+            <button id="documentNext" data-icon="right" title="بخش بعد"></button>
+          </div>
+          <div id="mediaPdfControls" role="group" aria-label="صفحه‌های PDF" hidden>
+            <button id="pdfBack" data-icon="left" title="صفحهٔ قبل"></button>
+            <input id="pdfPage" type="number" min="1" value="1" aria-label="شمارهٔ صفحه" />
+            <bdi id="pdfTotal"></bdi>
+            <button id="pdfNext" data-icon="right" title="صفحهٔ بعد"></button>
+          </div>
+          <div id="mediaImageControls" role="group" aria-label="عکس‌های پوشه" hidden>
+            <button id="pictureBack" data-icon="left" title="عکس قبل"></button>
+            <bdi id="pictureCount"></bdi>
+            <button id="pictureNext" data-icon="right" title="عکس بعد"></button>
+          </div>
+          <div id="mediaZoomControls" role="group" aria-label="تنظیم اندازهٔ پیش‌نمایش" hidden>
+            <button id="zoomMediaOut" title="کوچک‌نمایی" aria-label="کوچک‌نمایی">−</button>
+            <bdi id="mediaZoom"></bdi>
+            <button id="zoomMediaIn" data-icon="plus" title="بزرگ‌نمایی"></button>
+            <button id="resetMediaZoom" title="اندازهٔ اولیه" aria-label="اندازهٔ اولیه">↔</button>
+            <button id="pictureRotate" data-icon="reload" title="چرخش عکس" hidden></button>
+          </div>
+        </div>
+        <div class="media-buttons media-file-actions">
+          <button id="mediaSource" hidden>نمایش کد</button>
+          <button id="mediaDownload" data-icon="download" title="دانلود"></button>
+        </div>
+        <p id="mediaStatus" role="status"></p>
+      </div>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="26" height="28" viewBox="0 0 26 28">
+  <defs>
+    <linearGradient id="orange" x2=".28" y2="1">
+      <stop stop-color="#ffbf54"/>
+      <stop offset=".65" stop-color="#ff8021"/>
+      <stop offset="1" stop-color="#e9570c"/>
+    </linearGradient>
+    <path id="arrow" d="M3 2.5 22 14l-8.1.9 4.5 8.6-4.1 2.1-4.4-8.7L4 22Z"/>
+  </defs>
+  <g stroke-linejoin="round">
+    <use href="#arrow" fill="#421908" stroke="#421908" stroke-width="4"/>
+    <use href="#arrow" fill="url(#orange)" stroke="#fff6e3" stroke-width="2"/>
+  </g>
+</svg>

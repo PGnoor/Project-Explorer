@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="26" height="28" viewBox="0 0 26 28">
+  <defs>
+    <linearGradient id="orange" x2="0" y2="1">
+      <stop stop-color="#ffca65"/>
+      <stop offset=".55" stop-color="#ff9429"/>
+      <stop offset="1" stop-color="#e9570c"/>
+    </linearGradient>
+    <path id="hand" d="M8 15V4.5a2 2 0 0 1 4 0v7a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v1.7a1.8 1.8 0 0 1 3.6 0V18c0 3-2.1 5-2.1 7H9.8c-.6-2-2-3.1-3.4-4.9l-3.6-5a2 2 0 0 1 3-2.6Z"/>
+  </defs>
+  <g stroke-linejoin="round">
+    <use href="#hand" fill="#421908" stroke="#421908" stroke-width="4"/>
+    <use href="#hand" fill="url(#orange)" stroke="#fff6e3" stroke-width="1.8"/>
+    <path d="M12 11v3m4-2v2.5m4-1v2" stroke="#9e3908" stroke-linecap="round"/>
+  </g>
+</svg>
