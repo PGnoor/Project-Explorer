@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>خط شکسته‌نستعلیق ایران</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script&amp;family=Lalezar&amp;family=Lora:ital,wght@0,400;0,700;1,400&amp;family=Noto+Sans+Arabic:wdth@87.5..100&amp;display=swap">
+    <style>
+        @font-face {
+            font-family: "Sahel";
+            src: url("fonts/Sahel-Black-WOL.woff2") format("woff2");
+            font-weight: 900;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: "Parastoo";
+            src: url("fonts/Parastoo-WOL.woff2") format("woff2");
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: "Parastoo";
+            src: url("fonts/Parastoo-Bold-WOL.woff2") format("woff2");
+            font-weight: 700;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: "Tanha";
+            src: url("fonts/Tanha-WOL.woff2") format("woff2");
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: "Samim";
+            src: url("fonts/Samim-WOL.woff2") format("woff2");
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: "Gandom";
+            src: url("fonts/Gandom-WOL.woff2") format("woff2");
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: "Shabnam";
+            src: url("fonts/Shabnam-WOL.woff2") format("woff2");
+            font-display: swap;
+        }
+
+        body {
+            max-width: 48rem;
+            margin: 1.5rem auto;
+            padding: 0 1rem;
+            font: 1rem/1.6 "Shabnam", Tahoma, sans-serif;
+            font-kerning: normal;
+            font-variant-ligatures: common-ligatures;
+        }
+
+        p {
+            text-align: justify;
+            line-height: 1.2em;
+        }
+
+        blockquote p { line-height: 1em; }
+        p.intro { line-height: 2em; }
+
+        .persian { direction: rtl; }
+
+        .english {
+            direction: ltr;
+            font-family: "Lora", "Times New Roman", serif;
+        }
+
+        bdi { white-space: nowrap; }
+
+        body > p > span {
+            display: block;
+            max-width: 37.5rem;
+            line-height: 1.6;
+        }
+
+        .second, .third, .fourth, .fifth {
+            text-align-last: justify;
+        }
+
+        .first {
+            font-size: 2.25rem;
+            font-weight: bold;
+            text-shadow: 1px 2px 2px silver;
+        }
+
+        .second { font-size: 2rem; }
+        .third  { font-size: 1.75rem; }
+        .fourth { font-size: 1.5rem; }
+        .fifth  { font-size: 1.3125rem; }
+        .sixth  { font-size: 1.125rem; }
+
+        .persian .first, .persian .rhythm {
+            font-family: "Sahel", Tahoma, sans-serif;
+            font-weight: 900;
+        }
+
+        .persian .second, #practice .persian {
+            font-family: "Parastoo", "Times New Roman", serif;
+        }
+
+        .persian .third  { font-family: "Tanha", Tahoma, sans-serif; }
+        .persian .fourth { font-family: "Samim", Tahoma, sans-serif; }
+        .persian .fifth  { font-family: "Gandom", "Times New Roman", serif; }
+        .persian .sixth  { font-family: "Shabnam", Tahoma, sans-serif; }
+
+        .era {
+            font-variant: small-caps;
+            text-transform: capitalize;
+            letter-spacing: 0.02em;
+        }
+
+        .english .third {
+            font-family: "Noto Sans Arabic", Arial, sans-serif;
+            font-stretch: semi-condensed;
+            word-spacing: 0.08em;
+        }
+
+        .mono {
+            font-family: "Courier New", monospace;
+        }
+
+        .stroke {
+            text-decoration: underline;
+        }
+
+        #practice {
+            display: flex;
+            gap: 2rem;
+        }
+
+        #practice p { flex: 1; }
+
+        #practice p, #mixed, #exercise {
+            margin: 1rem 0;
+            line-height: 2rem;
+            text-indent: 1em;
+        }
+
+        #practice .persian, #mixed, #exercise { font-size: 1.125rem; }
+
+        strong { font-weight: bold; }
+        em { font-style: italic; }
+
+        .persian .word { font-family: "Tanha", cursive; }
+        .english .word { font-family: "Dancing Script", cursive; }
+        .english .rhythm { font-family: "Lalezar", Impact, fantasy; }
+
+        .words, .sentences {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            row-gap: 1.5rem;
+            margin: 1.5rem 0;
+            line-height: 1.9;
+        }
+
+        .sentences { grid-template-columns: repeat(3, 1fr); }
+
+        ul, ol {
+            margin: 0;
+            padding-inline-start: 2.5rem;
+        }
+
+        ul { padding-inline-start: 1.25rem; }
+        ol li { padding-inline-start: 0.35rem; }
+        ol li::marker { font-family: Georgia, serif; }
+
+        ul.none { list-style-type: none; padding: 0; font-weight: bold; }
+        ul.disc { list-style-type: disc; }
+        ul.circle { list-style-type: circle; }
+        ul.square { list-style-type: square; }
+        ol.decimal { list-style-type: decimal; }
+        ol.decimal-leading-zero { list-style-type: decimal-leading-zero; }
+        ol.lower-alpha { list-style-type: lower-alpha; }
+        ol.upper-alpha { list-style-type: upper-alpha; }
+        ol.lower-latin { list-style-type: lower-latin; }
+        ol.upper-latin { list-style-type: upper-latin; }
+        ol.lower-roman { list-style-type: lower-roman; }
+        ol.upper-roman { list-style-type: upper-roman; }
+        ol.lower-greek { list-style-type: lower-greek; }
+
+        @media (max-width: 40rem) {
+            .sentences { grid-template-columns: repeat(2, 1fr); }
+
+            .second, .third, .fourth, .fifth {
+                text-align-last: start;
+            }
+
+            .tail {
+                display: block;
+                font-size: 94%;
+            }
+
+            #practice { gap: 1rem; }
+        }
+
+        @media (max-width: 27rem) {
+            .sentences { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 22.5rem) {
+            html { font-size: 87.5%; }
+        }
+    </style>
+</head>
+<body>
+    <p class="persian" dir="rtl">
+        <span class="first">خط شکسته‌نستعلیق</span>
+        <span class="second">در ایرانِ دورهٔ صفوی <span class="tail">از خط نستعلیق پدید آمد.</span></span>
+        <span class="third">کاتبان با این شیوه <span class="tail">نامه‌ها را سریع‌تر می‌نوشتند.</span></span>
+        <span class="fourth">مثلاً در واژهٔ «دست» معمولاً <span class="tail">«د» را جدا از «س» می‌نویسیم.</span></span>
+        <span class="fifth">در خط شکسته، خوشنویس می‌تواند <span class="tail">این دو حرف را <span class="stroke">به هم وصل کند</span>.</span></span>
+        <span class="sixth">گاهی حتی حرکت قلم از پایان یک واژه <span class="tail">تا آغاز واژهٔ بعدی ادامه پیدا می‌کند.</span></span>
+    </p>
+
+    <p class="english" lang="en" dir="ltr">
+        <span class="first">Shekasteh Nastaliq</span>
+        <span class="second">grew out of Nastaliq <span class="tail">in <span class="era">Safavid Iran</span>.</span></span>
+        <span class="third">It helped scribes write <span class="tail">letters more quickly.</span></span>
+        <span class="fourth">In <span class="mono">dast</span> (“hand”), the first <span class="tail">two letters stand apart.</span></span>
+        <span class="fifth">In Shekasteh, a calligrapher <span class="tail">can <span class="stroke">join them</span> in a single stroke.</span></span>
+        <span class="sixth">Sometimes that stroke runs <span class="tail">from one word into the next.</span></span>
+    </p>
+
+    <hr>
+    <hr>
+
+    <div id="practice">
+        <p class="persian" dir="rtl">
+            خوشنویس هنگام <strong>مشق شکسته</strong> ممکن است واژهٔ «<span class="word">باران</span>» را چند بار در یک سطر بنویسد.
+            یک بار کاسهٔ «<span class="mono">ن</span>» را باز می‌گیرد و بار دیگر آن را جمع‌تر می‌نویسد.
+            با تغییر قوس همین یک حرف، <em>فضای سفید</em> درون آن هم تغییر می‌کند و تکرار واژه به سطر <span class="rhythm">آهنگ</span> می‌دهد.
+        </p>
+        <p class="english" lang="en" dir="ltr">
+            A calligrapher <strong>practicing Shekasteh</strong> might repeat the word <span class="word">bārān</span>, meaning “rain,” across a line.
+            The bowl of the final letter, nūn, may be wide in one word and narrow in the next.
+            As the curve changes, so does the <em>white space</em> inside it, giving the line its own <span class="rhythm">rhythm</span>.
+        </p>
+    </div>
+
+    <p id="mixed" class="persian" dir="rtl">
+        در عبارت «نسیم صبح» (<bdi class="english" lang="en" dir="ltr">morning breeze</bdi>)، خوشنویس می‌تواند واژهٔ اول را به دو شکل «نسیم» و «نســیم» بنویسد.
+        در شکل دوم، پیوند میان «س» و «ی» بلندتر است.
+        به این امتداد افقی «کشیده» (<bdi class="english" lang="en" dir="ltr">Kashida</bdi>) می‌گویند.
+        در خط شکسته، خوشنویس با تغییر طول این پیوند، جای واژهٔ «صبح» و مقدار فضای سفیدِ انتهای سطر را تنظیم می‌کند.
+    </p>
+
+    <p id="exercise" class="persian" dir="rtl">
+        در تمرین خط شکسته، خوشنویس گاهی یک واژه را در آغاز سه سطر تکرار می‌کند.
+        در سطر اول فقط «ماه» را می‌نویسد، در سطر دوم «ماهِ نو» را و در سطر سوم جملهٔ «ماهِ نو پیدا شد» را کامل می‌کند.
+        برای اینکه هر سه سطر هم‌اندازه بمانند، خوشنویس با افزودن هر واژه جای حروف و طول کشیده‌ها را از نو می‌سنجد.
+    </p>
+
+    <div class="words">
+        <ul class="none">
+            <li>آسمان</li>
+            <li>باغ</li>
+            <li>دریا</li>
+        </ul>
+        <ul class="disc">
+            <li>ماه</li>
+            <li>گل</li>
+            <li>موج</li>
+        </ul>
+        <ul class="circle">
+            <li>ابر</li>
+            <li>برگ</li>
+            <li>قایق</li>
+        </ul>
+        <ul class="square">
+            <li>ستاره</li>
+            <li>بلبل</li>
+            <li>بادبان</li>
+        </ul>
+    </div>
+
+    <div class="sentences">
+        <ol class="decimal">
+            <li>ماه</li>
+            <li>ماهِ نو</li>
+            <li>ماهِ نو پیدا شد.</li>
+        </ol>
+        <ol class="decimal-leading-zero">
+            <li>ابر</li>
+            <li>ابرِ سفید</li>
+            <li>ابرِ سفید گذشت.</li>
+        </ol>
+        <ol class="lower-alpha">
+            <li>ستاره</li>
+            <li>ستارهٔ روشن</li>
+            <li>ستارهٔ روشن درخشید.</li>
+        </ol>
+        <ol class="upper-alpha">
+            <li>گل</li>
+            <li>گلِ سرخ</li>
+            <li>گلِ سرخ شکفت.</li>
+        </ol>
+        <ol class="lower-latin">
+            <li>برگ</li>
+            <li>برگِ زرد</li>
+            <li>برگِ زرد افتاد.</li>
+        </ol>
+        <ol class="upper-latin">
+            <li>بلبل</li>
+            <li>بلبلِ کوچک</li>
+            <li>بلبلِ کوچک آواز خواند.</li>
+        </ol>
+        <ol class="lower-roman">
+            <li>موج</li>
+            <li>موجِ بلند</li>
+            <li>موجِ بلند شکست.</li>
+        </ol>
+        <ol class="upper-roman">
+            <li>قایق</li>
+            <li>قایقِ چوبی</li>
+            <li>قایقِ چوبی برگشت.</li>
+        </ol>
+        <ol class="lower-greek">
+            <li>بادبان</li>
+            <li>بادبانِ سفید</li>
+            <li>بادبانِ سفید بالا رفت.</li>
+        </ol>
+    </div>
+
+    <p>در این مشق کوتاه، سه واژهٔ «ماه»، «قایق» و «موج» از تمرین‌های بالا کنار هم آمده‌اند.</p>
+
+    <blockquote>
+        <p class="intro">
+            ماه روی آب افتاده بود.<br>
+            قایقی از میان ماه گذشت.
+        </p>
+        <p>
+            موج‌ها که آرام گرفتند،<br>
+            ماه دوباره یک‌تکه شد.
+        </p>
+    </blockquote>
+</body>
+</html>
